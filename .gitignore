@@ -1,0 +1,7 @@
+# Working copy of the lyrics; the site reads tracks.json
+lyrics/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+*.swp

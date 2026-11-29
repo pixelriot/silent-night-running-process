@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070709">
+  <!-- Title/subtitle also live in tracks.json (album.title / album.subtitle). Keep these tags in sync for link previews. og:url and the preview images use the absolute Pages URL. -->
+  <title>Silent Night, Running Process — A Chiptune-Metal-Opera</title>
+  <meta name="description" content="Silent Night, Running Process — A Chiptune-Metal-Opera. A Christmas concept album in ten tracks. Premiere 24 December 2026.">
+  <meta property="og:type" content="music.album">
+  <meta property="og:url" content="https://pixelriot.github.io/silent-night-running-process/">
+  <meta property="og:title" content="Silent Night, Running Process">
+  <meta property="og:description" content="A Chiptune-Metal-Opera. A Christmas concept album in ten tracks. Premiere 24 December 2026.">
+  <meta property="og:image" content="https://pixelriot.github.io/silent-night-running-process/images/album.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Silent Night, Running Process">
+  <meta name="twitter:description" content="A Chiptune-Metal-Opera. Premiere 24 December 2026.">
+  <meta name="twitter:image" content="https://pixelriot.github.io/silent-night-running-process/images/album.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+  <link rel="apple-touch-icon" href="images/apple-touch.png">
+  <link rel="preload" as="image" href="images/album.webp" type="image/webp">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/syncopate-bold.woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-opener is-opener-intro">
+  <div id="opener" class="opener" role="dialog" aria-modal="true" aria-labelledby="opener-title" aria-describedby="opener-subtitle">
+    <div class="opener-inner">
+      <div class="opener-stage">
+        <h1 id="opener-title">Silent Night, Running Process</h1>
+        <div class="opener-cover">
+          <div class="opener-cover-art">
+            <picture>
+              <source srcset="images/album.webp" type="image/webp">
+              <img src="images/album.jpg" width="1200" height="1200" alt="Album cover for Silent Night, Running Process">
+            </picture>
+          </div>
+        </div>
+        <p id="opener-subtitle" class="opener-subtitle">A Chiptune-Metal-Opera</p>
+      </div>
+      <!-- Reserved for a short intro later; stays invisible while empty. -->
+      <div class="opener-info" id="opener-info"></div>
+      <button type="button" class="opener-hint" id="opener-enter">PRESS START</button>
+    </div>
+  </div>
+
+  <div id="app" inert>
+    <a class="skip" href="#tracklist">Skip to tracks</a>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <h1 id="album-title">Silent Night, Running Process</h1>
+        <p id="album-subtitle" class="subtitle">A Chiptune-Metal-Opera</p>
+      </div>
+    </header>
+
+    <main class="stage">
+      <ol id="tracklist" class="tracklist"></ol>
+      <div class="lyrics-column">
+        <section id="lyrics-panel" class="lyrics-panel" hidden>
+          <header class="lyrics-head">
+            <h2 id="lyrics-title"></h2>
+            <p id="lyrics-note" class="lyrics-note" hidden>Placeholder lyrics — the recorded words may differ.</p>
+          </header>
+          <p id="lyrics-caption" class="lyrics-caption" hidden></p>
+          <div id="lyrics-body" class="lyrics-body"></div>
+        </section>
+      </div>
+    </main>
+
+    <div class="player" role="region" aria-label="Player">
+      <div class="seek" id="seek" role="slider" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-label="Seek" tabindex="0">
+        <div class="seek-fill" id="seek-fill"></div>
+      </div>
+      <div class="player-row">
+        <picture class="player-cover">
+          <img id="player-cover" src="images/01.jpg" width="60" height="60" alt="">
+        </picture>
+        <div class="player-meta">
+          <div class="player-headline">
+            <p id="player-title" class="player-title">—</p>
+            <p class="player-time"><span id="time-cur">0:00</span> <span class="slash">/</span> <span id="time-dur">—</span></p>
+          </div>
+          <p id="player-status" class="player-status">Audio kommt bald</p>
+        </div>
+        <button type="button" id="btn-lyrics" class="lyrics-toggle" role="switch" aria-checked="false">
+          <span class="lyrics-toggle-label"><span class="lyrics-toggle-show">Show </span>Lyrics</span>
+          <span class="switch" aria-hidden="true"><i></i></span>
+        </button>
+        <div class="player-controls">
+          <button type="button" id="btn-prev" class="icon-btn" aria-label="Previous track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14h2V5H6zm3.5 7 8.5 6.5v-13L9.5 12z"/></svg>
+          </button>
+          <button type="button" id="btn-play" class="icon-btn play" aria-label="Play">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+          </button>
+          <button type="button" id="btn-next" class="icon-btn" aria-label="Next track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5v14h2V5h-2zM5 18.5 13.5 12 5 5.5v13z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="intro.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

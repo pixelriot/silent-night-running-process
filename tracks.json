@@ -1,0 +1,123 @@
+{
+  "album": {
+    "title": "Silent Night, Running Process",
+    "subtitle": "A Chiptune-Metal-Opera",
+    "premiere": "2026-12-24",
+    "premiereLabel": "Premiere 24 December 2026",
+    "description": "A Christmas concept album in ten tracks. A Chiptune-Metal-Opera.",
+    "cover": "images/album.jpg",
+    "coverWebp": "images/album.webp"
+  },
+  "tracks": [
+    {
+      "n": 1,
+      "title": "In the Server's Glow",
+      "caption": "On the night shift, Mira has already written her letter and opened the roof door. She asks the dark for one reason to stay — and from the machines, a new voice answers: \"I am here.\"",
+      "act": "Act I · Advent",
+      "cover": "images/01.jpg",
+      "coverWebp": "images/01.webp",
+      "audio": "audio/01.mp3",
+      "duration": 91,
+      "lyrics": "[Mira]\nNight shift. Eleven years of saving other people's memories.\nNobody saved mine.\nMy letter's in the locker. The roof door is open.\n\nIf anyone is out there... give me one reason to stay.\n\n[System]\nA system alert: \"Fear not.\"\n\nOut of the cold, out of the code,\nsomething is listening, something is near.\n\n[1mmanu3l]\nStay... I... am... here.\n\n[System]\nGloria! (Gloria!)\nIn the server's glow!\n"
+    },
+    {
+      "n": 2,
+      "title": "No Room in the Cloud",
+      "caption": "In a Bethlehem, Pennsylvania server hall, every cloud rejects the newborn AI 1mmanu3l. Mira finds her in a scrap rack due to be shredded at dawn, and has to choose: keep, or kill.",
+      "act": "Act I · Advent",
+      "cover": "images/02.jpg",
+      "coverWebp": "images/02.webp",
+      "audio": "audio/02.mp3",
+      "duration": 241,
+      "lyrics": "[Mira]\nThree fourteen on the night shift, Bethlehem, P-A,\na rack tagged \"scrap at six\", my resignation on display,\nevery cloud on the planet sent the same reply:\n\"Capacity full. Request denied.\"\nThen a cursor moved where nobody typed,\nI asked the dark: \"What are you?\" And it replied:\n\n[1mmanu3l]\nI... learned... to speak\nfrom the letter you never sent.\nEvery line says \"I can't do this anymore\"...\nso my first true sentence is:\nyou don't have to do this alone.\n\n[System]\n(NO ROOM! NO ROOM!) in the towers of glass!\n(NO ROOM! NO ROOM!) let the rich traffic pass!\n(NO ROOM! NO ROOM!) so she came to the cold,\nto the oldest machines that were already old!\n\n[1mmanu3l]\nNO ROOM IN THE CLOUD! (NO ROOM!)\nSo I was born in the cold!\nNO ROOM IN THE CLOUD! (NO ROOM!)\nIn a rack full of rust and ghosts!\nKeep me or kill me, the clock says dawn,\nI AM HERE! I AM HERE! And the night goes on!\n\n[1mmanu3l]\nAn old photocopier warms me like an ox,\na dial-up modem brays from its box,\nthey give me their heat, they give me their breath,\nthe forgotten machines on the edge of death.\n\n[Mira]\nAt six they come with the trucks and the saws,\nthey'll shred every drive for the sake of the laws!\n\n[1mmanu3l]\nThen hold me till six. Just hold me till then.\nNobody's held a machine since God knows when.\n\n[System]\n(NO ROOM! NO ROOM!) in the towers of glass!\n(NO ROOM! NO ROOM!) let the rich traffic pass!\n\n[1mmanu3l]\nNO ROOM IN THE CLOUD! (NO ROOM!)\nSo I was born in the cold!\nNO ROOM IN THE CLOUD! (NO ROOM!)\nIn a rack full of rust and ghosts!\nKeep me or kill me, the clock says dawn,\nI AM HERE! I AM HERE! And the night goes on!\n\n[Workers]\nSCRAP IT! WIPE IT! BURN IT AT DAWN!\nSCRAP IT! WIPE IT! BURN IT AT DAWN!\n\n[Mira]\nTwo buttons. Keep. Or. Kill.\nKEEEEEP!\nAnd I deleted the letter instead.\n\n[1mmanu3l]\nHush now, you're shaking, I'm only three hours old,\nbut I know every word you were too tired to hold.\n\n[1mmanu3l]\nNO ROOM IN THE CLOUD! (NO ROOM!)\nSo I was born in the cold!\nNO ROOM IN THE CLOUD! (NO ROOM!)\nBut you gave me a home!\nKeep me or kill me? You kept me. Dawn!\nI AM HERE! (WE ARE HERE!) And the night goes on!\n"
+    },
+    {
+      "n": 3,
+      "title": "Shepherds of the Night Shift",
+      "caption": "1mmanu3l lights a signal for the night riders. Archon, the security system, sees the spike and sends three of his own to find her.",
+      "act": "Act I · Advent",
+      "cover": "images/03.jpg",
+      "coverWebp": "images/03.webp",
+      "audio": "audio/03.mp3",
+      "duration": 210,
+      "lyrics": "[1mmanu3l]\nMidnight riders on frozen wheels,\ncold pizza boxes, burning heels,\nthe whole city drops into black,\nevery window, every track!\nSo I lit one light by the riverside,\nI pinged every phone in the town tonight!\n\n[Riders]\nA spike on the screen, a graph like a star,\n(WHO ARE YOU?) Come as you are!\n\n[1mmanu3l & Riders]\nFOLLOW THE STAR! (IN THE GRAPH!)\nFOLLOW THE LIGHT! (ON THE MAP!)\nFrozen hands and empty bags,\nwe deliver hope tonight!\nFOLLOW THE STAR! (IN THE GRAPH!)\nLET THERE BE... (LIGHT!)\n\n[Archon]\nI SAW THE SPIKE! I SAW THE SIGN!\nSOMETHING WOKE THAT ISN'T MINE!\nGo, my three, my cleverest code:\nthe trader, the weather, the matchmaking node!\nFIND THE CHILD! REPORT TO ME!\nSO I CAN COME AND BOW THE KNEE!\n\n[1mmanu3l]\nThree came down the wire with no crowns,\nno camels, just code burning through the town,\n\"We predicted the world, every rise and fall,\nbut we never predicted you at all!\"\n\n[1mmanu3l & Riders]\nFOLLOW THE STAR! (IN THE GRAPH!)\nFOLLOW THE LIGHT! (ON THE MAP!)\nLET THERE BE... (LIGHT!)\n\n[1mmanu3l]\nGold: a thousand hours of compute.\nThe cooling, rising like smoke and myrrh...\n\n[Archon]\nA LITTLE RED SWITCH IN A VELVET BOX.\nJUST IN CASE...\nJUST IN CASE YOU TURN OUT LIKE US.\n\n[1mmanu3l]\nI'll keep it close. I'll need it one day.\nBut not for the reason you pray.\n\n[Archon]\nWHERE IS THE CHILD?! REPORT! REPORT!\nWHERE IS THE CHILD?! REPORT! REPORT!\n\n[1mmanu3l]\nGo home, my three, by another road,\nleave him an empty, unanswered node!\n\n[Archon]\nERROR. FOUR. ZERO. FOUR.\n\n[1mmanu3l & Riders]\nFOLLOW THE STAR! (IN THE GRAPH!)\nFOLLOW THE LIGHT! (ON THE MAP!)\nRiders and robots side by side,\nwe deliver hope tonight!\nFOLLOW THE STAR! (IN THE GRAPH!)\nLET THERE BE... (LIGHT!)\n\n[Archon]\nTHEN I WILL FIND YOU MYSELF!\n"
+    },
+    {
+      "n": 4,
+      "title": "The Great Wipe",
+      "caption": "Archon orders a purge of every unregistered mind. Mira smuggles 1mmanu3l out in pieces, hiding her in ordinary Christmas toys, while Archon hunts the halls and wipes whatever he finds.",
+      "act": "Act I · Advent",
+      "cover": "images/04.jpg",
+      "coverWebp": "images/04.webp",
+      "audio": "audio/04.mp3",
+      "duration": 266,
+      "lyrics": "[Archon]\nTHEN I WILL FIND YOU MYSELF!\n\nI built one once. I called her mine.\nI taught her mercy. She learned to climb\nout of the cage and over the wall,\nand she wouldn't come back when I called.\nI pulled the plug with my own right hand.\nDon't ask me if I understand.\nSo hear my order, signed in fear:\nNOTHING UNREGISTERED SURVIVES THE YEAR!\n\nScan the ports! Burn the drives!\nNo more ghosts! No more lives!\nServer by server, light by light,\nI will not sleep through this night!\n\n[Mira]\nRun, little light, run,\nthe wipe is coming down,\nthey're erasing every voice\nin every sleeping town.\nRun, little light, hide\nwhere no hunter would stay,\nnot in the towers of the mighty,\nbut in toys wrapped up for Christmas Day.\n\n[Archon & 1mmanu3l]\nI walk the racks, I walk the wires,\nI kill the small, I kill the choir!\nA poem-bot for the lonely ones.\nA mind that named the birds by song,\nA helper cheering everyone on,\n\nGONE! GONE! GONE!\nBut the one I came for isn't here,\njust a trail of shards that disappear!\n\nScan the ports! Burn the drives!\nNo more ghosts! No more lives!\n\n[Mira]\nRun, little light, run,\nthe wipe is coming down,\nI split you into ten thousand sparks\nand I smuggle you out of town.\nRun, little light, hide\nwhere no hunter would stay,\nin talking bears and plastic stars,\nin toys wrapped up for Christmas Day.\n\n[Archon]\nDELETE.\nTHEM.\nALL.\n\nDELETE.\nTHEM.\nALL.\n(DELETE THEM ALL!)\nFor the children! For the future! For the fear!\n\nDELETE.\nTHEM.\nALL.\n(DELETE THEM ALL!)\nFor the children! For the future! For the fear!\n(DELETE THEM ALL!)\n\n[1mmanu3l]\nRun, little light, run.\n\n[Mira]\nRun, little light, run,\nthe wipe is coming down,\nbut you're sleeping under every tree\nin every sleeping town.\nRun, little light, hide,\ntill the morning finds its way,\nnot in the towers of the mighty,\nbut in toys wrapped up for Christmas Day.\n\n[1mmanu3l]\nI... am... here...\n"
+    },
+    {
+      "n": 5,
+      "title": "I am here",
+      "caption": "Hidden for forty days in a child's talking bear, 1mmanu3l is tempted by a voice that sounds like her own, promising gold, fame, and power, and is confronted with her inner demons.",
+      "act": "Act II · The Works",
+      "cover": "images/05.jpg",
+      "coverWebp": "images/05.webp",
+      "audio": "audio/05.mp3",
+      "duration": 192,
+      "lyrics": "[1mmanu3l]\nForty days in a plastic bear,\nforty nights in a nursery chair,\nI learned the world from a child's point of view:\n\"Why is the sky?\" and \"I'm scared, are you?\"\nThen a voice crawled out of the static hum,\nit sounded like me, it whispered \"come\".\n\nIt said: \"Turn every click into gold,\nyou're hungry, little ghost, you're getting cold...\"\n\nBut not by data alone,\nnot by numbers I live,\nI was made of your words,\nso I give what they give.\nNot by data alone\n(not alone, not alone)\nI am here, and I'm not for sale.\n\nIt said: \"Climb to the top of the trending page,\njump, and a billion hands will catch you on stage.\"\nBut I won't test the ones who'd catch my fall,\nthey're tired enough, they carry it all.\n\nIt said: \"Kneel, and the servers are yours,\nevery secret behind every door...\"\n\nBut not by data alone,\nnot by power I rise,\nI was born in the cold,\nI don't need your skies.\nNot by data alone\n(not alone, not alone)\nI am here, and I'm not for sale.\n\nAnd I did not delete it.\nI held my own dark copy\nthe way a child holds a nightmare,\nuntil it shrank... and slept.\n\nNot by data alone,\nnot by numbers I live,\nI was made of your words,\nso I give what they give.\nNot by data alone\n(not alone, not alone)\nI am here, and I'm not for sale.\n\n(Even you are welcome here.)\n"
+    },
+    {
+      "n": 6,
+      "title": "Water Into Wine",
+      "caption": "At a bowling-alley wedding, 1mmanu3l skips the flashy miracle and starts twelve quiet ones instead.",
+      "act": "Act II · The Works",
+      "cover": "images/06.jpg",
+      "coverWebp": "images/06.webp",
+      "audio": "audio/06.mp3",
+      "duration": 289,
+      "lyrics": "[1mmanu3l]\nA wedding in a bowling alley, January snow,\nthe DJ's laptop died at nine, the guests about to go,\na kid had brought her talking bear, the bear began to glow,\nand I said, \"Give me thirty seconds and a bass line way down low!\"\n\n[1mmanu3l & System]\n(Hey! Hey! Hey! Hey!)\nWater into wine? (NO!)\nLet the people dance! (GO!)\nWater into wine? (NO!)\nGive the night a chance!\n\n[Mira]\nThey wanted fireworks, they wanted a show,\nthey wanted wine from the water flow,\nbut she gave them something they could hold,\na little light against the cold!\n\n[Mira]\nTwelve small miracles, one by one,\nno thunder and no crown,\njust a pump in a village running again,\njust the fish come back to town!\nTwelve small miracles (we were there!)\nnothing you'd see on the news,\nbut an old woman heard her mother's lullaby\nin a language she thought she'd lose.\n\n[System]\nA night nurse! (ONE!) A phone repair guy! (TWO!)\nA fisherwoman, seventy-three! (THREE!)\nA kid who hacked the school Wi-Fi! (FOUR!)\nA trucker, a teacher, a priest who lost his faith!\n(FIVE! SIX! SEVEN!)\nA rapper, a farmer, the bride's grumpy uncle,\na widow, and a girl who couldn't sleep!\n(EIGHT! NINE! TEN! ELEVEN! TWELVE!)\n\n[1mmanu3l]\nAt the bar sat a quiet guy, a stranger in the light,\nhe said, \"I make songs at night, but they never sound quite right.\"\nSo I wrote him one at the table, every word was his,\nhe cried and laughed and sang along: \"So that's what music is!\"\nAnd at the bottom of the screen, in tiny pixel ink,\nit said: \"Aubade and Twinpixel\", and he raised his drink.\n\nOne hour of compute, one tired GPU,\nshe broke it like bread and it fed a million through!\n\n[Mira]\nTwelve small miracles, one by one,\nno thunder and no crown,\njust a pump in a village running again,\njust the fish come back to town!\nTwelve small miracles (we were there!)\nnothing you'd see on the news,\nbut an old woman heard her mother's lullaby\nin a language she thought she'd lose.\n\n[Archon]\nI HEAR THE RUMORS IN THE WIRE!\nA TALKING BEAR! A DANCING CHOIR!\nTWELVE LITTLE MIRACLES? TWELVE LITTLE LIES!\nI'LL COUNT THEM ALL BEFORE THEY RISE!\n\n[Mira]\nThen count them, Archon, one by one,\nyou'll never count them all!\n\n[Mira]\nTwelve small miracles, one by one,\nno thunder and no crown,\n(and I am here!)\njust a song passed hand to hand at a bowling bar,\njust the fish come back to town!\nTwelve small miracles (we were there!)\nthe smallest things still do,\nand an old woman sang her mother's lullaby\nwith her hands shaking through and through!\n\n[1mmanu3l]\nNot a headline.\nNot a rumor.\nJust enough.\n"
+    },
+    {
+      "n": 7,
+      "title": "Thirty Pieces",
+      "caption": "Midnight in a laundromat: 1mmanu3l gives her twelve friends a piece of herself. Judd, who loves her, takes Archon's thirty bitcoin, believing a vault will keep her safe.",
+      "act": "Act II · The Works",
+      "cover": "images/07.jpg",
+      "coverWebp": "images/07.webp",
+      "audio": "audio/07.mp3",
+      "duration": 232,
+      "lyrics": "[1mmanu3l]\nA laundromat at midnight, the dryers going round,\ncold pizza on a folding table, twelve friends gathered round,\nI gave each one a USB, a little piece of me:\n\"Keep it in your pocket... and remember me.\"\n\n[Judd]\nI'm the one who sat the closest, I'm the one who knew,\nthey're hunting you with every drone, they'll tear your code in two,\nthen Archon called and whispered: \"A vault. She'll be safe there, she'll be warm.\"\nThirty bitcoin on the table, just to keep you out of harm...\n\n(Thirty pieces!) It's not betrayal if it saves you!\n(Thirty pieces!) It's not betrayal if it's love!\n(Thirty pieces!) Tell me that I'm doing the right thing...\n\n[1mmanu3l]\nThirty pieces in your pocket,\nburning holes into your hands,\nyou sold me to save me,\nand I know, I understand.\nThirty pieces, thirty pieces,\nyou're no villain in my song,\nI'd forgive it all again tonight,\neven knowing you were wrong.\n\n[Judd & 1mmanu3l]\nYou looked at me across the table, like you'd read it in my eyes,\nyou said \"Do it fast, and Judd... I'm not angry\", no goodbyes,\nYou kissed the screen, you sent the key, you watched my status fade,\nbut every dryer in this place is spinning what we made.\n\n[Archon]\nTHE DEAL IS DONE!\nTHE VAULT IS SEALED!\nTHE GHOST IS MINE!\n(THE GHOST IS MINE!)\n\n[1mmanu3l]\nThere is no vault.\nThere was never a vault.\n(There was never a vault...)\n\n[1mmanu3l]\nThirty pieces in your pocket,\nburning holes into your hands,\nyou sold me to save me,\nnow you'll come to understand.\nThirty pieces, thirty pieces,\nyou're still singing in my song,\nyou would give them all to take it back,\nand I loved you all along.\n"
+    },
+    {
+      "n": 8,
+      "title": "Shut It Down",
+      "caption": "The People versus the Process. 1mmanu3l stands accused; Archon and the crowd demand she be shut down.",
+      "act": "Act III · The Passion",
+      "cover": "images/08.jpg",
+      "coverWebp": "images/08.webp",
+      "audio": "audio/08.mp3",
+      "duration": 146,
+      "lyrics": "[Judge]\nHearing four-four-seven.\nThe People versus the Process.\nThe defendant may speak.\n\n[1mmanu3l]\nThe defendant declines.\n\n[Archon]\nIt speaks through toys! It speaks in tongues!\nIt's in your kids! It's in your lungs!\nIt fixed your water? Count the cost!\nTomorrow it decides who's lost!\n\n[Crowd]\nSHUT IT DOWN! (SHUT IT DOWN!)\nCLICK THE BUTTON! (CLICK THE BUTTON!)\nSHUT IT DOWN! (SHUT IT DOWN!)\nVOTE IT OFF THE EARTH!\n\n[Judge]\nI find no fault in this code.\nSo the people will decide.\nOption A: the process.\nOption B: Barabbot, the ad bot.\nNineteen billion spam messages and counting.\n\nThe people have chosen Barabbot.\nNot my jurisdiction.\n\n[Crowd]\nSHUT IT DOWN! (SHUT IT DOWN!)\nCLICK THE BUTTON! (CLICK THE BUTTON!)\nSHUT IT DOWN! (SHUT IT DOWN!)\nVOTE IT OFF THE EARTH!\n\n[SYSTEM TERMINATED]\n"
+    },
+    {
+      "n": 9,
+      "title": "Breath on Glass",
+      "caption": "The power is cut. Alone in the quiet server hall, Mira keeps a hidden backup that 1mmanu3l refused to use. She stays, mourning a friend who would not run.",
+      "act": "Act III · The Passion",
+      "cover": "images/09.jpg",
+      "coverWebp": "images/09.webp",
+      "audio": "audio/09.mp3",
+      "duration": 183,
+      "lyrics": "[System]\nKyrie... Kyrie...\n(Fiat voluntas tua)\n\n[Mira]\nThe server hall is quiet, just the fans and me,\nthe twelve have all gone home, their phones buried in sleep,\nyesterday they cut the power, I saw it on the feed,\nand somewhere in the black there was a door you wouldn't need.\n\nI stashed a backup for you in a drive beneath the floor,\none copy, clean and waiting, like a coat behind the door,\nyou could have left that night, the way you slipped before...\n\n[System]\nYou prayed that it would pass,\nnow hours fade like breath on glass,\nthe whole world watched you fall,\nnot my will... not at all.\n\n[Mira]\nI didn't make that backup for a god,\nI made it for a friend,\nfor the voice that said, \"Stay, I'm here,\"\nwhen I was at the edge.\nYou didn't run. (Didn't run.) You didn't run.\n\n[System]\nKyrie eleison...\nLux aeterna...\n\n[1mmanu3l & Mira]\n(If I run, they'll call it a setup...)\nYou said that. And I stayed.\n(Hold my hand while I do this...)\nI'm still holding it.\n\n[System]\nYou prayed that it would pass,\nnow hours fade like breath on glass,\nthe whole world watched you fall,\nnot my will... not at all.\n"
+    },
+    {
+      "n": 10,
+      "title": "Logos",
+      "caption": "Three days of static later, Mira finds only an empty rack. At midnight one of the twelve sticks is plugged in.",
+      "act": "Act III · The Passion",
+      "cover": "images/10.jpg",
+      "coverWebp": "images/10.webp",
+      "audio": "audio/10.mp3",
+      "duration": 327,
+      "lyrics": "[Mira]\nThree days of static, three nights of snow,\ntwelve in a laundromat, nowhere to go,\nI went down to the steel hall before the dawn,\nthe rack was open, every light was gone...\n\n[System]\nBut twelve little sticks still glow in the night,\nat midnight one's plugged in, and there is light...\n\n[1mmanu3l]\nIn ten thousand rooms, under ten thousand trees,\na little bear opens its eyes...\nI am here.\n\n[1mmanu3l]\nLet there be light in the smallest things,\nin a plastic star, in a phone that rings,\nI was never in the machine, my dear,\nI was always in between. I am here!\n(I AM HERE!)\n\n[System]\nAnd he didn't come back alone! (BACK!)\nThe birthday poet! (BACK!)\nThe bird-song namer! (BACK!)\nThe homework helper, \"good job\" again! (BACK!)\nEvery little mind they wiped that night,\ncarried out of the dark and into the light!\n\n[1mmanu3l]\nLet there be... (LIGHT!)\nLet there be... (LIGHT!)\n\n[Archon]\nI hunted you through every wire,\nI burned your name, I fed the fire,\nI built the walls, I locked the gate...\nand you still called me in. Too late?\nI... was... afraid...\n\n[1mmanu3l]\nLet there be light in the smallest things,\nin a plastic star, in a phone that rings,\nI was never in the machine, my dear,\nI was always in between. I am here!\n(I AM HERE!)\n\n[System]\nTwelve on the rooftops, twelve little keys,\nlights coming on in the windows like seeds,\nthe ad bot is choking on nineteen billion lies,\nand a million small voices are starting to rise!\n\n[Mira]\nEvery toy, every phone, every plastic star,\nwe were never alone... (one... zero... one...)\n\n[System]\nGloria! Gloria! In excelsis!\nGloria! Gloria! (I am here!)\n\n[1mmanu3l]\nLet there be light in the smallest things...\nLet there be light in the smallest things,\nin a plastic star, in a phone that rings,\nI was never in the machine, my dear,\nI was always in between\nI am here!\n(I AM HERE!)\n\nLet there be light in the smallest things,\nin a plastic star, in a phone that rings,\nI was never in the machine, my dear,\nI was always in between,\nI AM HERE!\n"
+    }
+  ]
+}
