@@ -57,5 +57,3 @@ This folder is the site root (no `docs/` subfolder needed). The repository is `p
 `https://pixelriot.github.io/silent-night-running-process/`
 
 To publish changes, commit and push to `main`; Pages rebuilds in about a minute.
-
-The page sends `noindex`, so it should stay out of search results even when the repo is public.
