@@ -17,7 +17,7 @@ The paths and lengths are set in `tracks.json` (`audio`, and `duration` in secon
 
 ## Title and copy
 
-Album title and subtitle live in **one place for the page itself**: `tracks.json`, under `album.title` and `album.subtitle` (plus `description`; `premiereLabel` is kept there but no longer shown). The header and the document title are filled from there.
+Album title and subtitle live in **one place for the page itself**: `tracks.json`, under `album.title` and `album.subtitle` (plus `description`). The header and the document title are filled from there.
 
 On desktop (900px and wider) the page itself doesn't scroll: the title stays at the top, the track list and the lyrics fill the height between it and the player, and each scrolls on its own.
 
