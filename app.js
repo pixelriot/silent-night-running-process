@@ -13,8 +13,23 @@
     openerReady: false,
   };
 
-  const audio = new Audio();
-  audio.preload = "none";
+  // The <audio> lives in index.html and is reused for every track (only src changes).
+  const audio = document.getElementById("player-audio") || document.body.appendChild(document.createElement("audio"));
+  audio.setAttribute("playsinline", "");
+  audio.preload = "metadata";
+
+  // state.playing is the listener's intent ("should be playing"). The browser may pause on its own
+  // (lock screen, app switch, call); userPaused tells a deliberate pause apart from those.
+  let userPaused = false;
+  let interruptTimer = 0;
+  // Network recovery: retries for the current file, the position to return to, and the reload timer.
+  const MAX_RETRIES = 3;
+  let retries = 0;
+  let retryTimer = 0;
+  let resumeAt = 0;
+  let lastTime = 0;
+  // Short transient note in the player status ("lädt…", "Verbindung unterbrochen").
+  let statusNote = "";
 
   const $ = (id) => document.getElementById(id);
 
@@ -122,6 +137,11 @@
     const changed = index !== state.index;
     state.index = index;
     const track = state.tracks[index];
+    if (changed) resetRecovery();
+    const wasLoaded = isLoaded(track);
+    // Start playback first, synchronously, before any DOM work: auto-next in a background tab
+    // must call play() right away on the same element.
+    if (play) attemptPlay();
     document.querySelectorAll(".track").forEach((el) => {
       const on = Number(el.dataset.index) === index;
       el.classList.toggle("active", on);
@@ -141,7 +161,7 @@
     if (els.playerCover.getAttribute("src") !== coverSrc) {
       els.playerCover.src = coverSrc;
     }
-    if (!isLoaded(track)) {
+    if (!wasLoaded) {
       // Unload the previous track so the time and seek bar belong to this one (nothing downloads until Play).
       if (!play && audio.getAttribute("src")) {
         audio.pause();
@@ -152,8 +172,7 @@
     }
     updateStatus();
     syncMediaSession();
-    if (play) attemptPlay();
-    else updatePlayButton();
+    if (!play) updatePlayButton();
   }
 
   function placeLyrics() {
@@ -352,29 +371,55 @@
     els.btnNext.addEventListener("click", () => skip(1));
 
     audio.addEventListener("timeupdate", onTime);
-    audio.addEventListener("durationchange", onTime);
+    audio.addEventListener("durationchange", () => {
+      onTime();
+      syncPositionState();
+    });
+    audio.addEventListener("loadedmetadata", () => {
+      // After a network retry, continue where the stream broke off.
+      if (resumeAt > 0 && Number.isFinite(audio.duration) && resumeAt < audio.duration) {
+        audio.currentTime = resumeAt;
+      }
+      resumeAt = 0;
+    });
+    audio.addEventListener("seeked", syncPositionState);
+    audio.addEventListener("ratechange", syncPositionState);
     audio.addEventListener("ended", onEnded);
     audio.addEventListener("playing", () => {
       state.playing = true;
+      userPaused = false;
+      retries = 0;
+      clearTimeout(interruptTimer);
       state.failed.delete(current().audio);
+      setLoading(false);
       updatePlayButton();
       updateStatus();
+      setPlaybackState("playing");
+      syncPositionState();
     });
-    audio.addEventListener("pause", () => {
-      if (!audio.ended) {
-        state.playing = false;
-        updatePlayButton();
+    audio.addEventListener("pause", onPause);
+    // Buffering is not the end of the track: keep the intent, show a short note.
+    audio.addEventListener("waiting", () => {
+      if (state.playing) setLoading(true);
+    });
+    audio.addEventListener("canplay", () => setLoading(false));
+    audio.addEventListener("error", onAudioError);
+
+    // Resume after a system pause (lock screen, app switch, call) once the page is back.
+    // Never pause on hidden/pagehide/blur.
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) resumeIfWanted();
+    });
+    window.addEventListener("pageshow", resumeIfWanted);
+    window.addEventListener("online", () => {
+      if (retryTimer) {
+        clearTimeout(retryTimer);
+        retryTimer = 0;
+        reloadCurrent();
       }
     });
-    audio.addEventListener("error", () => {
-      const url = current().audio;
-      state.failed.add(url);
-      state.playing = false;
-      audio.removeAttribute("src");
-      audio.load();
-      updatePlayButton();
-      updateStatus();
-    });
+
+    bindMediaSession();
 
     els.seek.addEventListener("pointerdown", onSeekPointer);
     els.seek.addEventListener("keydown", (e) => {
@@ -441,56 +486,191 @@
 
   function togglePlay() {
     if (state.playing) {
-      audio.pause();
-      state.playing = false;
-      updatePlayButton();
+      pauseByUser();
       return;
     }
     attemptPlay();
   }
 
+  // A deliberate pause (button, Space, lock-screen / headset pause). The only place userPaused is set.
+  function pauseByUser() {
+    userPaused = true;
+    state.playing = false;
+    clearTimeout(interruptTimer);
+    clearTimeout(retryTimer);
+    retryTimer = 0;
+    audio.pause();
+    setLoading(false);
+    updatePlayButton();
+    setPlaybackState("paused");
+  }
+
   function attemptPlay() {
     const track = current();
     const url = track.audio;
+    userPaused = false;
+    clearTimeout(interruptTimer);
     if (state.failed.has(url)) {
       state.playing = false;
+      // Don't let the previous track keep playing under a "paused" button.
+      if (!audio.paused) audio.pause();
       updatePlayButton();
       updateStatus();
+      setPlaybackState("paused");
       return;
     }
+    state.playing = true;
     if (!isLoaded(track)) {
+      lastTime = 0;
+      resumeAt = 0;
+      audio.src = url;
+    } else if (audio.error) {
+      // A broken stream doesn't restart on play(): reload and continue from the last position.
+      clearTimeout(retryTimer);
+      retryTimer = 0;
+      resumeAt = lastTime;
       audio.src = url;
     }
+    playNow();
+    updatePlayButton();
+  }
+
+  function playNow() {
     const p = audio.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(() => {
-        /* error handler updates UI */
-      });
+    if (p && typeof p.catch === "function") p.catch(onPlayRejected);
+  }
+
+  function onPlayRejected(err) {
+    const name = err && err.name;
+    // AbortError: superseded by a newer src or a pause. NotSupportedError: the error event decides.
+    if (name === "AbortError" || name === "NotSupportedError") return;
+    if (!audio.paused) return; // a later play() already succeeded
+    console.warn("Playback blocked:", err);
+    if (document.hidden && state.playing && !userPaused) {
+      // e.g. NotAllowedError in the background: keep the intent, resumeIfWanted() retries once the page is visible.
+      return;
     }
+    state.playing = false;
+    setLoading(false);
+    updatePlayButton();
+    setPlaybackState("paused");
+  }
+
+  function onPause() {
+    // Track ended (auto-next follows) or already playing again after a src switch: not a real pause.
+    if (audio.ended || !audio.paused) return;
+    setLoading(false);
+    setPlaybackState("paused");
+    syncPositionState();
+    if (userPaused || !state.playing) {
+      state.playing = false;
+      updatePlayButton();
+      return;
+    }
+    // System pause (lock screen, app switch, call, audio focus): keep the intent and resume when the page is back.
+    clearTimeout(interruptTimer);
+    interruptTimer = setTimeout(() => {
+      // Still visible and still paused (e.g. headphones unplugged): don't restart on our own, show it as paused.
+      if (document.hidden || !audio.paused || userPaused || retryTimer) return;
+      state.playing = false;
+      updatePlayButton();
+    }, 1500);
+  }
+
+  function resumeIfWanted() {
+    if (userPaused || !state.playing) return;
+    if (retryTimer) {
+      // A network retry was waiting (timers are throttled in the background): try now.
+      clearTimeout(retryTimer);
+      retryTimer = 0;
+      reloadCurrent();
+      return;
+    }
+    if (!audio.paused || audio.ended || !audio.getAttribute("src")) return;
+    playNow();
+  }
+
+  function onAudioError() {
+    const err = audio.error;
+    const track = current();
+    if (!err || !audio.getAttribute("src") || !isLoaded(track)) return;
+    if (err.code === MediaError.MEDIA_ERR_ABORTED) return;
+    const unplayable =
+      err.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED && navigator.onLine !== false && lastTime === 0;
+    if (unplayable) {
+      // The file itself can't be played (missing or unsupported format): "Audio kommt bald".
+      state.failed.add(track.audio);
+      state.playing = false;
+      resetRecovery();
+      audio.removeAttribute("src");
+      audio.load();
+      updatePlayButton();
+      updateStatus();
+      setPlaybackState("paused");
+      return;
+    }
+    // Network drop, decode hiccup or offline: reload and continue from the last position.
+    scheduleRetry();
+  }
+
+  function scheduleRetry() {
+    if (retryTimer) return;
+    if (retries >= MAX_RETRIES) {
+      state.playing = false;
+      setStatusNote("Verbindung unterbrochen");
+      updatePlayButton();
+      setPlaybackState("paused");
+      return;
+    }
+    retries++;
+    setLoading(true);
+    retryTimer = setTimeout(() => {
+      retryTimer = 0;
+      reloadCurrent();
+    }, 1000 * retries);
+  }
+
+  function reloadCurrent() {
+    const track = current();
+    if (state.failed.has(track.audio)) return;
+    resumeAt = lastTime;
+    audio.src = track.audio;
+    if (state.playing && !userPaused) playNow();
+  }
+
+  function resetRecovery() {
+    clearTimeout(retryTimer);
+    retryTimer = 0;
+    retries = 0;
+    resumeAt = 0;
+    lastTime = 0;
+    setStatusNote("");
   }
 
   function skip(dir) {
     const next = state.index + dir;
     if (next < 0 || next >= state.tracks.length) return;
-    const wasPlaying = state.playing;
-    if (wasPlaying) audio.pause();
-    select(next, { play: wasPlaying });
+    select(next, { play: state.playing });
   }
 
   function isLoaded(track) {
     return audio.src === new URL(track.audio, location.href).href;
   }
 
+  // Same <audio>, new src, play() right away (select() calls attemptPlay before touching the DOM),
+  // so the next song also starts with the screen locked or the browser in the background.
   function onEnded() {
     if (state.index < state.tracks.length - 1) {
       select(state.index + 1, { play: true });
     } else {
       state.playing = false;
       updatePlayButton();
+      setPlaybackState("paused");
     }
   }
 
   function onTime() {
+    if (audio.currentTime > 0 && !audio.error) lastTime = audio.currentTime;
     if (state.seeking) return;
     const dur = audio.duration;
     // Before the file's metadata arrives, show the length from tracks.json.
@@ -546,30 +726,93 @@
     const failed = state.failed.has(track.audio);
     els.player.classList.toggle("is-unavailable", failed);
     els.playerStatus.classList.toggle("soon", failed);
-    els.playerStatus.textContent = failed ? "Audio kommt bald" : track.act || state.album.subtitle;
+    els.playerStatus.textContent = failed ? "Audio kommt bald" : statusNote || track.act || state.album.subtitle;
     if (failed) els.timeDur.textContent = "—";
   }
 
+  function setStatusNote(text) {
+    if (statusNote === text) return;
+    statusNote = text;
+    if (state.tracks.length) updateStatus();
+  }
+
+  function setLoading(on) {
+    setStatusNote(on ? "lädt…" : "");
+  }
+
   function syncMediaSession() {
-    if (!("mediaSession" in navigator)) return;
+    if (!("mediaSession" in navigator) || typeof MediaMetadata === "undefined") return;
     const track = current();
     const a = state.album;
+    const abs = (path) => new URL(path, location.href).href;
+    const artwork = [{ src: abs(track.cover), sizes: "600x600", type: "image/jpeg" }];
+    if (track.coverWebp) artwork.push({ src: abs(track.coverWebp), sizes: "600x600", type: "image/webp" });
     navigator.mediaSession.metadata = new MediaMetadata({
       title: track.title,
       artist: a.title,
       album: a.subtitle,
-      artwork: [
-        { src: track.cover, sizes: "600x600", type: "image/jpeg" },
-      ],
+      artwork,
     });
-    navigator.mediaSession.setActionHandler("play", () => attemptPlay());
-    navigator.mediaSession.setActionHandler("pause", () => {
-      audio.pause();
-      state.playing = false;
-      updatePlayButton();
+    syncPositionState();
+  }
+
+  // Lock screen / notification / headset controls. Registered once; they always act on the current track.
+  function bindMediaSession() {
+    if (!("mediaSession" in navigator)) return;
+    const set = (action, handler) => {
+      try {
+        navigator.mediaSession.setActionHandler(action, handler);
+      } catch (err) {
+        /* action not supported by this browser */
+      }
+    };
+    set("play", () => attemptPlay());
+    set("pause", () => pauseByUser());
+    set("previoustrack", () => skip(-1));
+    set("nexttrack", () => skip(1));
+    set("seekbackward", (d) => seekBy(-((d && d.seekOffset) || 10)));
+    set("seekforward", (d) => seekBy((d && d.seekOffset) || 10));
+    set("seekto", (d) => {
+      const dur = audio.duration;
+      if (!d || !Number.isFinite(d.seekTime) || !Number.isFinite(dur) || dur <= 0) return;
+      const t = Math.min(dur, Math.max(0, d.seekTime));
+      if (d.fastSeek && typeof audio.fastSeek === "function") audio.fastSeek(t);
+      else audio.currentTime = t;
+      syncPositionState();
     });
-    navigator.mediaSession.setActionHandler("previoustrack", () => skip(-1));
-    navigator.mediaSession.setActionHandler("nexttrack", () => skip(1));
+  }
+
+  function seekBy(sec) {
+    const dur = audio.duration;
+    if (!Number.isFinite(dur) || dur <= 0) return;
+    audio.currentTime = Math.min(dur, Math.max(0, audio.currentTime + sec));
+    syncPositionState();
+  }
+
+  function setPlaybackState(value) {
+    if (!("mediaSession" in navigator)) return;
+    try {
+      navigator.mediaSession.playbackState = value;
+    } catch (err) {
+      /* not supported */
+    }
+  }
+
+  function syncPositionState() {
+    if (!("mediaSession" in navigator) || typeof navigator.mediaSession.setPositionState !== "function") return;
+    const track = current();
+    if (!track) return;
+    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : track.duration;
+    if (!Number.isFinite(dur) || dur <= 0) return;
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: dur,
+        position: Math.min(dur, Math.max(0, audio.currentTime || 0)),
+        playbackRate: audio.playbackRate || 1,
+      });
+    } catch (err) {
+      /* invalid state while loading; next event fixes it */
+    }
   }
 
   function prefersReducedMotion() {

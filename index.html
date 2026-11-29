@@ -111,6 +111,9 @@
     </div>
   </div>
 
+  <!-- One persistent element for every track (only src changes), so mobile browsers keep the audio session across lock screen, app switches and track changes. -->
+  <audio id="player-audio" playsinline preload="metadata" hidden></audio>
+
   <script src="intro.js" defer></script>
   <script src="app.js" defer></script>
 </body>
